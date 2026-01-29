@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Wi-Fi Clientes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="font-family: Arial, sans-serif; text-align: center; padding: 40px;">
+
+  <h2>Bem-vindo ao Wi-Fi</h2>
+  <p>Para acessar a internet, clique no botão abaixo.</p>
+
+  <form method="GET" action="http://status.client:2050/opennds_auth/">
+    <input type="hidden" name="tok" value="">
+    <input type="hidden" name="redir" value="https://www.google.com">
+    <button type="submit" style="padding: 12px 20px; font-size: 16px;">
+      Conectar
+    </button>
+  </form>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    document.querySelector('input[name="tok"]').value = params.get('tok');
+  </script>
+
+</body>
+</html>
